@@ -1,0 +1,16 @@
+Terminal 1 (Backend):
+cd quiz-app/backend
+npm run dev
+
+Terminal 2 (Frontend):
+cd quiz-app/frontend
+npm run dev
+
+Admin Login:
+Email: admin@gmail.com
+Password: 1234
+
+Single-Service Cloud Deploy (Render):
+Build Command: npm run build
+Start Command: npm start
+Required Env: MONGO_URI (MongoDB Atlas), ADMIN_EMAIL, ADMIN_PASSWORD
