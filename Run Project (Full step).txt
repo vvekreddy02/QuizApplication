@@ -2,66 +2,61 @@
 LOCAL SETUP (DEVELOPMENT)
 ====================================================
 
-Step 0: Install MongoDB Community Server (for local run only):
-        https://www.mongodb.com/try/download/community
+Step 0: MongoDB Setup (Choose A or B):
+        A) Local MongoDB: Install MongoDB Community Server and ensure the
+           "MongoDB Server (MongoDB)" Windows service is Running.
+        B) Cloud MongoDB (Easier): Use your MongoDB Atlas URI directly in
+           quiz-app/backend/.env as MONGO_URI.
 
-Step 1: Press Windows + R, type services.msc, click OK.
-        Ensure "MongoDB Server (MongoDB)" status is Running.
-
-Step 2: Open VS Code on the project folder.
-
-Step 3: Open Terminal 1 (Backend):
+Step 1: Open Terminal 1 (Backend):
         cd quiz-app/backend
         npm install
 
-Step 4: Inside quiz-app/backend, verify .env contains:
+Step 2: Inside quiz-app/backend, verify .env contains:
         PORT=5000
         MONGO_URI=mongodb://127.0.0.1:27017/quiz-app
+        (or your mongodb+srv://... Atlas URI)
         JWT_SECRET=secret123
         ADMIN_EMAIL=admin@gmail.com
         ADMIN_PASSWORD=1234
 
-Step 5: Start the backend:
+Step 3: Start the backend:
         npm run dev
         You should see:
         Server running on port 5000
         MongoDB Connected
 
-Step 6: Open Terminal 2 (Frontend):
+Step 4: Open Terminal 2 (Frontend):
         cd quiz-app/frontend
         npm install
         npm run dev
         You should see:
         Local: http://localhost:5173/
 
-Step 7: Open http://localhost:5173/ in your browser.
+Step 5: Open http://localhost:5173/ in your browser.
         Admin Login:
         Email: admin@gmail.com
         Password: 1234
 
 
 ====================================================
-MINIMUM-EFFORT DEPLOYMENT (SINGLE SERVICE ON RENDER)
+DEPLOY ON VERCEL (FRONTEND + BACKEND IN 1 PROJECT)
 ====================================================
-Note: Local MongoDB (127.0.0.1) does not work in the cloud.
-You need a free MongoDB Atlas connection string first.
+1. Upload/push the updated project (including api/index.js and vercel.json)
+   to GitHub.
 
-1. Create a free MongoDB Atlas cluster (https://www.mongodb.com/atlas):
-   - Create Database User (username + password)
-   - Network Access -> Add IP Address -> Allow Access from Anywhere (0.0.0.0/0)
-   - Copy the connection string (mongodb+srv://...) and add /quiz-app before ?retryWrites
+2. Go to https://vercel.com -> Add New -> Project -> import your GitHub repo.
 
-2. Push the "quiz-app" folder to a GitHub repository.
+3. Configure Project:
+   - Root Directory: quiz-app (if quiz-app is inside Basic Quiz Application;
+     leave blank if quiz-app is the repo root)
+   - Framework Preset: Other (vercel.json handles install, build, and API routes)
 
-3. Go to https://render.com -> New + -> Web Service -> connect your GitHub repo:
-   - Root Directory: (leave empty if quiz-app is repo root, or set to quiz-app)
-   - Build Command: npm run build
-   - Start Command: npm start
-   - Environment Variables:
-       MONGO_URI = <your MongoDB Atlas URI>
-       JWT_SECRET = <any random string>
-       ADMIN_EMAIL = admin@gmail.com
-       ADMIN_PASSWORD = 1234
+4. Add Environment Variables in Vercel:
+   - MONGO_URI = <your MongoDB Atlas URI>
+   - JWT_SECRET = <any random string>
+   - ADMIN_EMAIL = admin@gmail.com
+   - ADMIN_PASSWORD = 1234
 
-4. Click "Create Web Service".
-   Render will build the frontend and serve both frontend + backend on one URL!
+5. Click Deploy! Both frontend and /api/* backend will run on your Vercel URL.
+   (Make sure MongoDB Atlas Network Access allows 0.0.0.0/0.)

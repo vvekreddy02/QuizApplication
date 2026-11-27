@@ -1,6 +1,7 @@
 Terminal 1 (Backend):
 cd quiz-app/backend
 npm run dev
+(Requires local MongoDB running OR Atlas URI in backend/.env)
 
 Terminal 2 (Frontend):
 cd quiz-app/frontend
@@ -10,7 +11,7 @@ Admin Login:
 Email: admin@gmail.com
 Password: 1234
 
-Single-Service Cloud Deploy (Render):
-Build Command: npm run build
-Start Command: npm start
-Required Env: MONGO_URI (MongoDB Atlas), ADMIN_EMAIL, ADMIN_PASSWORD
+Deploy on Vercel (1 Project for Frontend + Backend):
+Root Directory: quiz-app
+Framework Preset: Other (uses vercel.json)
+Required Env: MONGO_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD

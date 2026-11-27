@@ -1,19 +1,31 @@
 const mongoose = require("mongoose");
 
+let cachedPromise = null;
+
 const connectDB = async () => {
   const mongoUri = process.env.MONGO_URI;
   if (!mongoUri) {
-    console.error("MONGO_URI is not defined in environment variables.");
-    process.exit(1);
+    throw new Error("MONGO_URI is not defined in environment variables.");
   }
 
-  try {
-    await mongoose.connect(mongoUri);
-    console.log("MongoDB Connected");
-  } catch (err) {
-    console.error("MongoDB connection error:", err.message);
-    process.exit(1);
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
   }
+
+  if (!cachedPromise) {
+    cachedPromise = mongoose
+      .connect(mongoUri, { serverSelectionTimeoutMS: 5000 })
+      .then((m) => {
+        console.log("MongoDB Connected");
+        return m.connection;
+      })
+      .catch((err) => {
+        cachedPromise = null;
+        throw err;
+      });
+  }
+
+  return cachedPromise;
 };
 
 module.exports = connectDB;
